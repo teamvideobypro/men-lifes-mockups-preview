@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>v69 Before vs. After Proof Dashboard | Men's Life Mastery</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --before-bg: rgba(239, 68, 68, 0.08);
+      --before-border: rgba(239, 68, 68, 0.35);
+      --live-bg: rgba(16, 185, 129, 0.09);
+      --live-border: rgba(16, 185, 129, 0.45);
+      --target-bg: rgba(245, 158, 11, 0.08);
+      --target-border: rgba(245, 158, 11, 0.4);
+      --emerald: #10b981;
+      --red: #ef4444;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    .banner {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .banner h1 {
+      margin: 0 0 6px;
+      font-size: clamp(20px, 3vw, 28px);
+      color: #fff;
+    }
+    .banner p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .metric-pill {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      min-width: 170px;
+    }
+    .metric-lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .metric-val {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--emerald);
+    }
+    .metric-val.fail { color: var(--red); }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 32px 0 14px;
+      color: #e8d6a4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .prog-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .prog-hdr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .prog-hdr h2 {
+      margin: 0;
+      font-size: 17px;
+      color: #fff;
+    }
+    .jump-btn {
+      display: inline-block;
+      background: #1d4ed8;
+      color: #fff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+    }
+    .jump-btn:hover { background: #2563eb; }
+
+    .cols-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 900px) {
+      .cols-3 { grid-template-columns: 1fr; }
+    }
+    .col-box {
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+    .col-before {
+      background: var(--before-bg);
+      border: 1px solid var(--before-border);
+    }
+    .col-live {
+      background: var(--live-bg);
+      border: 1px solid var(--live-border);
+    }
+    .col-live.mismatch {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: var(--red);
+    }
+    .col-target {
+      background: var(--target-bg);
+      border: 1px solid var(--target-border);
+    }
+    .col-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .col-before .col-tag { color: #fca5a5; }
+    .col-live .col-tag { color: #34d399; }
+    .col-live.mismatch .col-tag { color: #f87171; }
+    .col-target .col-tag { color: #fbbf24; }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 780px;
+    }
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #0f172a;
+      color: #e8d6a4;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .badge-ok { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.5); }
+    .badge-err { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5); }
+    .muted-strike { color: #fca5a5; opacity: 0.85; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="banner">
+      <div>
+        <h1>v69 Booklets — Before vs. Live Site Proof Dashboard</h1>
+        <p>Unlisted internal audit comparing <strong>git commit 9106360 (pre-Nov 30)</strong> against <strong>live rendered pages</strong> &amp; <strong>official v69 booklets</strong>.</p>
+      </div>
+      <div class="metrics">
+        <div class="metric-pill">
+          <div class="metric-lbl">Live Automated Match Score</div>
+          <div class="metric-val" id="match-score">Scanning...</div>
+        </div>
+        <div class="metric-pill">
+          <div class="metric-lbl">Legacy "13 sections / 79 lessons"</div>
+          <div class="metric-val" id="legacy-count">Scanning...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">1. Program-by-Program Specs Comparison</div>
+    <div id="specs-container">Loading live page specs...</div>
+
+    <div class="section-title">2. Side-by-Side 12-Module Order &amp; Video/Session Mapping</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Previous Version (9106360 Before Nov 30)</th>
+            <th>Current Live Site (Fetched Live)</th>
+            <th>Client v69 Booklet Target</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="modules-tbody">
+          <tr><td colspan="5">Fetching live module tables...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Real BEFORE data extracted directly from git commit 9106360 (pre-Nov-30)
+      var BEFORE = {
+        vcHero: "The complete 12-module system, taught by Bill Cottles, at your own pace. $499, one time, with lifetime access.",
+        vcCard0: "Lifetime access: Before You Start plus 12 modules, 79 short, focused lesson videos with Bill. Come back to any lesson, any time.",
+        w12Hero: "The complete transformation. One module a week, 13 one-on-one sessions, and Bill Cottles in your corner by video call. $2,995, with payment plans available.",
+        w6Hero: "Same 12 modules, same tools, same standards, twice the pace. One-on-one with Bill Cottles by video call. $1,795, with payment plans available.",
+        vcOldRows: [
+          "0. Before You Start (13-row table; 79 lessons total)",
+          "1. Onboarding",
+          "2. Evaluation & Gameplan",
+          "3. Photo Strategy & Photo Production",
+          "4. Building Your Online Profile",
+          "5. Launching Your Profile",
+          "6. Emotional & Mental Preparation",
+          "7. Understanding Dating Apps",
+          "8. Vetting Women",
+          "9. Openers & Mutual Conversation",
+          "10. Messaging & Text Game, Calls, & Videos",
+          "11. First Meets, Dates, & Follow Throughs",
+          "12. Review & 90 Day Plan"
+        ],
+        w6OldSummary: "6 weekly rows (paired 2/week), old phrasing without v69 session/part breakdown"
+      };
+
+      var TARGET_MODS = [
+        { num: "1", title: "Onboarding", videos: "9 videos", runtime: "about 50 min", w12: "Week 1 | Sessions 1–2", w6: "Week 1 | Session 1" },
+        { num: "2", title: "Evaluation & Gameplan", videos: "13 videos", runtime: "about 66 min", w12: "Week 2 | Session 3", w6: "Week 1 | Session 2" },
+        { num: "3", title: "Photo Strategy & Photo Production", videos: "14 videos", runtime: "about 71 min", w12: "Week 3 | Session 4", w6: "Week 2 | Session 3, Part 1" },
+        { num: "4", title: "Building Your Online Profile", videos: "15 videos", runtime: "about 88 min", w12: "Week 4 | Session 5", w6: "Week 2 | Session 3, Part 2" },
+        { num: "5", title: "Launching Your Profile", videos: "5 videos", runtime: "about 20 min", w12: "Week 5 | Session 6", w6: "Week 3 | Session 4, Part 1" },
+        { num: "6", title: "Emotional & Mental Preparation", videos: "11 videos", runtime: "about 48 min", w12: "Week 6 | Session 7", w6: "Week 3 | Session 4, Part 2" },
+        { num: "7", title: "Understanding Dating Apps", videos: "11 videos", runtime: "about 52 min", w12: "Week 7 | Session 8", w6: "Week 4 | Session 5, Part 1" },
+        { num: "8", title: "Vetting Women", videos: "13 videos", runtime: "about 60 min", w12: "Week 8 | Session 9", w6: "Week 4 | Session 5, Part 2" },
+        { num: "9", title: "Openers & Mutual Conversation", videos: "9 videos", runtime: "about 35 min", w12: "Week 9 | Session 10", w6: "Week 5 | Session 6, Part 1" },
+        { num: "10", title: "Messaging & Text Game, Calls, & Videos", videos: "9 videos", runtime: "about 36 min", w12: "Week 10 | Session 11", w6: "Week 5 | Session 6, Part 2" },
+        { num: "11", title: "First Meets, Dates, & Follow Throughs", videos: "17 videos", runtime: "about 84 min", w12: "Week 11 | Session 12", w6: "Week 6 | Session 7, Part 1" },
+        { num: "12", title: "Review & 90 Day Plan", videos: "10 videos", runtime: "about 37 min", w12: "Week 12 | Session 13", w6: "Week 6 | Session 7, Part 2" }
+      ];
+
+      function fetchDoc(cleanPath, htmlPath) {
+        var isLocal = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost" || window.location.protocol === "file:";
+        var target = isLocal ? htmlPath : cleanPath;
+        return fetch(target)
+          .then(function (r) {
+            if (!r.ok && target !== htmlPath) return fetch(htmlPath);
+            return r;
+          })
+          .then(function (r) { return r.text(); })
+          .then(function (txt) {
+            return new DOMParser().parseFromString(txt, "text/html");
+          });
+      }
+
+      Promise.all([
+        fetchDoc("/video-course", "video-course.html"),
+        fetchDoc("/12-week-coaching", "12-week-coaching.html"),
+        fetchDoc("/6-week-coaching", "6-week-coaching.html"),
+        fetchDoc("/programs-overview", "programs-overview.html")
+      ]).then(function (docs) {
+        var vcDoc = docs[0], w12Doc = docs[1], w6Doc = docs[2], ovDoc = docs[3];
+
+        // 1. Legacy scan across all 4 live pages
+        var legacyPat = /13\s*sections|79\s*(?:lesson|video)/gi;
+        var legacyTotal = 0;
+        docs.forEach(function (d) {
+          var txt = (d.body && d.body.textContent) || "";
+          var m = txt.match(legacyPat);
+          if (m) legacyTotal += m.length;
+        });
+
+        var legacyEl = document.getElementById("legacy-count");
+        legacyEl.textContent = legacyTotal + " remaining";
+        if (legacyTotal > 0) legacyEl.classList.add("fail");
+
+        // 2. Live specs extraction
+        function getHeroText(doc) {
+          var h = doc.getElementById("comp-mj307itu");
+          if (!h) return "";
+          var ps = h.querySelectorAll("p");
+          return Array.prototype.map.call(ps, function (p) { return p.textContent.trim(); }).join(" | ");
+        }
+        var vcLiveHero = getHeroText(vcDoc);
+        var w12LiveHero = getHeroText(w12Doc);
+        var w6LiveHero = getHeroText(w6Doc);
+
+        var vcOk = /12\s*modules/i.test(vcLiveHero) && /136\s*videos/i.test(vcLiveHero) && /10\s*(?:hrs?|hours?)\s*(?:and\s*)?47/i.test(vcLiveHero);
+        var w12Ok = /thirteen 75-minute sessions|13 one-on-one 75-min/i.test(w12LiveHero) && /1 module\/week|one a week/i.test(w12LiveHero);
+        var w6Ok = /seven 75-minute sessions|7 one-on-one 75-min/i.test(w6LiveHero) && /2 modules\/week|two a week/i.test(w6LiveHero);
+
+        var specsHtml = [
+          {
+            title: "Online Dating Video Course",
+            href: window.location.protocol === "file:" ? "video-course.html" : "/video-course",
+            btnLabel: "Open Live Video Course Page",
+            before: BEFORE.vcHero + "<br><br><strong>Card 01:</strong> " + BEFORE.vcCard0,
+            live: vcLiveHero,
+            target: "12 modules and 136 videos (about 10 hrs 47 min), at the student's own pace (self-paced, lifetime access).",
+            ok: vcOk
+          },
+          {
+            title: "12-Week 1:1 Coaching Program",
+            href: window.location.protocol === "file:" ? "12-week-coaching.html" : "/12-week-coaching",
+            btnLabel: "Open Live 12-Week Page",
+            before: BEFORE.w12Hero,
+            live: w12LiveHero,
+            target: "1 module a week, 13 one-on-one 75-min sessions (two in Week 1, then one a week).",
+            ok: w12Ok
+          },
+          {
+            title: "6-Week 1:1 Coaching Program",
+            href: window.location.protocol === "file:" ? "6-week-coaching.html" : "/6-week-coaching",
+            btnLabel: "Open Live 6-Week Page",
+            before: BEFORE.w6Hero,
+            live: w6LiveHero,
+            target: "2 modules a week, 7 one-on-one 75-min sessions (two in Week 1, then one a week).",
+            ok: w6Ok
+          }
+        ].map(function (c) {
+          return (
+            '<div class="prog-card">' +
+              '<div class="prog-hdr">' +
+                '<h2>' + c.title + '</h2>' +
+                '<a class="jump-btn" href="' + c.href + '" target="_blank" rel="noopener">' + c.btnLabel + ' →</a>' +
+              '</div>' +
+              '<div class="cols-3">' +
+                '<div class="col-box col-before"><span class="col-tag">PREVIOUS VERSION (Before Nov 30)</span>' + c.before + '</div>' +
+                '<div class="col-box col-live ' + (c.ok ? '' : 'mismatch') + '"><span class="col-tag">CURRENT LIVE SITE (' + (c.ok ? 'MATCHES v69' : 'NEEDS FIX') + ')</span>' + c.live + '</div>' +
+                '<div class="col-box col-target"><span class="col-tag">CLIENT v69 BOOKLET TARGET</span>' + c.target + '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+        document.getElementById("specs-container").innerHTML = specsHtml;
+
+        // 3. Parse live module rows
+        function parseRows(doc, sel) {
+          return Array.prototype.map.call(doc.querySelectorAll(sel), function (tr) {
+            return Array.prototype.map.call(tr.querySelectorAll("td"), function (td) {
+              return td.textContent.replace(/\s+/g, " ").trim();
+            });
+          }).filter(function (r) { return r.length > 0; });
+        }
+
+        var vcRows = parseRows(vcDoc, "#modules table tbody tr");
+        var w12Rows = parseRows(w12Doc, "#curriculum table tbody tr");
+        var w6Rows = parseRows(w6Doc, "#curriculum table tbody tr");
+
+        var matchedRows = 0;
+        var tbodyHtml = TARGET_MODS.map(function (t, i) {
+          var vcR = vcRows[i] || [];
+          var w12R = w12Rows[i] || [];
+          var w6R = w6Rows[i] || [];
+
+          var vcOkRow = (vcR[1] || "").indexOf(t.title) !== -1 && (vcR[2] || "").indexOf(t.videos) !== -1;
+          var w12OkRow = (w12R[1] || "").indexOf(t.title) !== -1;
+          var w6OkRow = (w6R[1] || "").indexOf(t.title) !== -1;
+          var rowOk = vcOkRow && w12OkRow && w6OkRow;
+          if (rowOk) matchedRows++;
+
+          var oldRow = i === 0
+            ? "0. Before You Start + " + BEFORE.vcOldRows[1] + "<br><small>(" + BEFORE.w6OldSummary + ")</small>"
+            : BEFORE.vcOldRows[i + 1];
+
+          var liveCell =
+            "<strong>" + (vcR[1] || "Missing") + "</strong><br>" +
+            "Video Course: " + (vcR[2] || "—") + "<br>" +
+            "12-Week: " + (w12R[0] || "—") + " (Sess " + (w12R[3] || "—") + ")<br>" +
+            "6-Week: " + (w6R[0] || "—") + " (" + (w6R[3] || "—") + ")";
+
+          var targetCell =
+            "<strong>" + t.num + ". " + t.title + "</strong><br>" +
+            "Video: " + t.videos + " • " + t.runtime + "<br>" +
+            "12-Week: " + t.w12 + "<br>" +
+            "6-Week: " + t.w6;
+
+          return (
+            "<tr>" +
+              "<td><strong>" + t.num + "</strong></td>" +
+              '<td class="muted-strike">' + oldRow + "</td>" +
+              "<td>" + liveCell + "</td>" +
+              "<td>" + targetCell + "</td>" +
+              '<td><span class="badge ' + (rowOk ? "badge-ok" : "badge-err") + '">' +
+                (rowOk ? "✓ CHANGED & VERIFIED" : "⚠ UNCHANGED / MISMATCH") +
+              "</span></td>" +
+            "</tr>"
+          );
+        }).join("");
+        document.getElementById("modules-tbody").innerHTML = tbodyHtml;
+
+        // Compute total score
+        var totalChecks = 4 + 12; // legacy + 3 specs + 12 rows
+        var passedChecks = (legacyTotal === 0 ? 1 : 0) + (vcOk ? 1 : 0) + (w12Ok ? 1 : 0) + (w6Ok ? 1 : 0) + matchedRows;
+        var pct = Math.round((passedChecks / totalChecks) * 100);
+        var scoreEl = document.getElementById("match-score");
+        scoreEl.textContent = pct + " / 100% Updated";
+        if (pct < 100) scoreEl.classList.add("fail");
+      }).catch(function (err) {
+        document.getElementById("specs-container").innerHTML =
+          '<div class="prog-card" style="border-color:#ef4444;">Failed to fetch live pages (' + err + '). Open over HTTP/HTTPS (Vercel or localhost).</div>';
+      });
+    })();
+  </script>
+</body>
+</html>
