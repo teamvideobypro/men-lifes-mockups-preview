@@ -9,10 +9,7 @@ export default function proxy(request) {
     return new Response(null, { headers: { 'x-middleware-next': '1' } });
   }
 
-  let path = url.pathname === '/' ? '/index.html' : url.pathname;
-  if (!path.includes('.')) {
-    path += '.html';
-  }
+  let path = url.pathname === '/' ? '/' : url.pathname.replace(/\.html$/i, '');
   url.pathname = '/v1-frozen' + path;
   return Response.redirect(url.toString(), 307);
 }
