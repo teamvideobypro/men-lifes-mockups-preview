@@ -14,5 +14,5 @@ export default function proxy(request) {
     path += '.html';
   }
   url.pathname = '/v1-frozen' + path;
-  return new Response(null, { headers: { 'x-middleware-rewrite': url.toString() } });
+  return Response.redirect(url.toString(), 307);
 }
