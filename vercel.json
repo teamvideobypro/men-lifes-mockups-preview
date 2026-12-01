@@ -1,12 +1,5 @@
 {
   "name": "men-lifes-mockups-preview",
   "cleanUrls": true,
-  "trailingSlash": false,
-  "proxy": {
-    "entrypoint": "proxy.js",
-    "matcher": [
-      "/",
-      "/((?!v1-frozen/|qa-navigator\\.js$|.*\\.(?:png|jpg|jpeg|webp|svg|gif|ico|css|js|woff2?)$).*)"
-    ]
-  }
+  "trailingSlash": false
 }
