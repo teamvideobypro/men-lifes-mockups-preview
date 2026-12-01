@@ -1,4 +1,15 @@
 (function () {
+  // If embedded inside tryelitebgrowth.com review wrapper, serve frozen pre-Nov-30 v1 snapshot
+  if (window.location.pathname.indexOf("/v1-frozen/") !== 0) {
+    var anc = (window.location.ancestorOrigins && Array.prototype.join.call(window.location.ancestorOrigins, ",")) || "";
+    if (/tryelitebgrowth/i.test(anc) || /tryelitebgrowth/i.test(document.referrer || "")) {
+      var pg = window.location.pathname.replace(/^\/+/, "") || "index.html";
+      if (pg.indexOf(".") === -1) pg += ".html";
+      window.location.replace("/v1-frozen/" + pg + window.location.search);
+      return;
+    }
+  }
+
   if (window.__mlmQaProofInit) return;
   window.__mlmQaProofInit = true;
 

@@ -1,5 +1,40 @@
 {
   "name": "men-lifes-mockups-preview",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "referer",
+          "value": ".*tryelitebgrowth.*"
+        }
+      ],
+      "destination": "/v1-frozen/index.html"
+    },
+    {
+      "source": "/:path([^/.]+\\.html)",
+      "has": [
+        {
+          "type": "header",
+          "key": "referer",
+          "value": ".*tryelitebgrowth.*"
+        }
+      ],
+      "destination": "/v1-frozen/:path"
+    },
+    {
+      "source": "/:path([^/.]+)",
+      "has": [
+        {
+          "type": "header",
+          "key": "referer",
+          "value": ".*tryelitebgrowth.*"
+        }
+      ],
+      "destination": "/v1-frozen/:path.html"
+    }
+  ]
 }
